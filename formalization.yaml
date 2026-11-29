@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "A Counterexample to Wooley's L^1 Question for Beatty Sequences in Lean 4"
+  description: >-
+    Chen constructs a single Beatty sequence of finite Diophantine type for which
+    the L^1 norm of the exponential sum has a squared logarithmic lower bound
+    along an increasing sequence. The project proves the rational-repeat estimate,
+    constructs the irrational slope and proves the resulting counterexample.
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B83", "11L03", "42A05"]
+sources:
+  - title: "A Counterexample to Wooley's L^1 Question for Beatty Sequences"
+    authors: ["Dijia Chen"]
+    id: "arxiv:2611.01494"
+    type: "paper"
+    location: "Theorem 1.1 and Proposition 3.3, https://arxiv.org/abs/2611.01494v1"
+    relationship: "formalizes"
+    note: "Submitted on 1 November 2026. The source TeX labels are thm:main and prop:rational-repeat."
+    license: "arXiv.org perpetual, non-exclusive license 1.0"
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: "Three unconditional theorems in Solution.lean, with all intermediate analytic and Diophantine estimates proved."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "WooleyBeatty.counterexample_main"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "WooleyBeatty.disproof_wooley_L1_question"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "WooleyBeatty.rational_repeat_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Codex with Orca"
+      tool_setup: "Local Lean 4 and Mathlib v4.35.0-rc2, Lake, leanchecker, and the toolchain comparator."
+      prompting_notes: "The supplied paper, statement specification and proof outline guided the formalization."
+fidelity:
+  divergences: >-
+    The selected even convergents and their preceding odd convergents are stored in pairs,
+    starting with 2/17 and 1/8. A determinant and separation argument with the next selected
+    denominator proves a uniform type-two constant of 1/38 directly, without the
+    best-approximation theorem. The block polynomial strips off the first unit character,
+    which preserves its norm. The short Dirichlet estimate is proved for every nonnegative endpoint.
+review:
+  status: "self-assessed"
+  notes: "Mechanical checks and the comparison statements are documented in README.md."
+alignment:
+  namespace: "WooleyBeatty"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "WooleyBeatty.counterexample_main"
+      module: "Solution"
+      status: "proved"
+    - source: "Failure of equation (1), following Theorem 1.1"
+      lean: "WooleyBeatty.disproof_wooley_L1_question"
+      module: "Solution"
+      status: "proved"
+    - source: "Proposition 3.3"
+      lean: "WooleyBeatty.rational_repeat_lower_bound"
+      module: "Solution"
+      status: "proved"

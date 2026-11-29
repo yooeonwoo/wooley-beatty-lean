@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WooleyBeatty.counterexample_main",
+    "WooleyBeatty.disproof_wooley_L1_question",
+    "WooleyBeatty.rational_repeat_lower_bound"
+  ],
+  "definition_names": [
+    "WooleyBeatty.eChar",
+    "WooleyBeatty.distToInt",
+    "WooleyBeatty.beattySet",
+    "WooleyBeatty.beattyExpSum",
+    "WooleyBeatty.beattyL1Norm",
+    "WooleyBeatty.mechanicalWord",
+    "WooleyBeatty.HasFiniteDiophantineType"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
