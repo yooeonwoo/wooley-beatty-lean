@@ -35,7 +35,7 @@ The squared-logarithmic lower bound matches the order of Wooley’s finite-type 
 
 ## Verification
 
-Lean and Mathlib are pinned to `v4.35.0-rc2`. [Solution.lean](Solution.lean) presents the three declarations tested by [comparator.json](comparator.json). [Challenge.lean](Challenge.lean) imports Mathlib modules only and includes a standalone copy of the proofs so that its statements also typecheck without placeholders. The seven shared definition bodies appear verbatim in [Defs.lean](WooleyBeatty/Defs.lean).
+Lean and Mathlib are pinned to `v4.35.0-rc2`. [Challenge.lean](Challenge.lean) imports Mathlib modules only and states the three claims using `sorry` placeholders. [Solution.lean](Solution.lean) imports the modular development and supplies the completed proofs without placeholders or extra axioms; Comparator verifies that [Solution.lean](Solution.lean) proves the exact statements in [Challenge.lean](Challenge.lean) as configured in [comparator.json](comparator.json). The seven shared definition bodies appear verbatim in [Defs.lean](WooleyBeatty/Defs.lean).
 
 ```sh
 lake build
